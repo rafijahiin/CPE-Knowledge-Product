@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Rafi Jahin — Analytical Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700;9..40,800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--b:#0072BC;--b2:#1CABE2;--dk:#0c1929;--dk2:#162d50;--r:#E2231A;--g:#00833D;--gd:#F7A600;--p:#6B21A8;--tx:#1e293b;--mt:#64748b;--lt:#f0f4f8;--bd:#e2e8f0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--lt);color:var(--tx);-webkit-font-smoothing:antialiased}
+.w{max-width:900px;margin:0 auto;padding:0 20px}
+.hero{background:linear-gradient(160deg,var(--dk),var(--dk2) 50%,#1a3a5c);padding:56px 20px 44px;color:#fff;position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;top:-40%;right:-15%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,114,188,.12),transparent 70%)}
+.hero .lb{font-size:10px;text-transform:uppercase;letter-spacing:4px;opacity:.4;font-weight:700;margin-bottom:14px}
+.hero h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
+.hero .sub{font-size:15px;opacity:.6;line-height:1.6}
+.hero .ct{font-size:12px;opacity:.3;margin-top:14px}
+.nav{position:sticky;top:0;z-index:100;background:#fff;border-bottom:1px solid var(--bd)}
+.nav-i{display:flex;overflow-x:auto}
+.nb{padding:13px 22px;border:0;background:0;color:var(--mt);cursor:pointer;font:600 13px/1 'DM Sans',sans-serif;white-space:nowrap;border-bottom:2px solid transparent;transition:.15s}
+.nb.on{color:var(--b);border-bottom-color:var(--b)}
+.sec{padding:50px 0 30px}
+.sec h2{font-size:22px;font-weight:800;margin-bottom:6px}
+.desc{font-size:14px;color:var(--mt);line-height:1.6;margin-bottom:24px}
+.disc{background:var(--dk);border-radius:10px;padding:18px 22px;margin-bottom:28px;border-left:3px solid var(--b)}
+.disc p{font-size:13px;color:#94a3b8;font-style:italic;line-height:1.7}
+.disc .s{font-size:11px;color:#475569;margin-top:6px}
+
+/* PIPELINE NODES */
+.pf{display:flex;gap:0;position:relative;margin-bottom:20px;overflow-x:auto;padding:10px 0}
+.pf::before{content:'';position:absolute;top:50%;left:24px;right:24px;height:3px;background:linear-gradient(90deg,var(--b),var(--b2),var(--g),var(--gd),var(--r),var(--p));border-radius:2px;transform:translateY(-50%);z-index:0}
+.pn{flex:1;min-width:110px;display:flex;flex-direction:column;align-items:center;z-index:1;cursor:pointer;padding:6px 4px;transition:transform .2s}
+.pn:hover{transform:translateY(-2px)}
+.pd{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font:800 15px 'DM Mono',monospace;transition:.3s;box-shadow:0 2px 10px rgba(0,0,0,.1)}
+.pd.on{transform:scale(1.18);box-shadow:0 4px 24px rgba(0,114,188,.35)}
+.pl{font-size:11px;font-weight:700;color:var(--mt);margin-top:8px;text-align:center}
+.pm{font-size:18px;font-weight:800;color:var(--tx);font-family:'DM Mono',monospace;margin-top:2px}
+.pm span{font-size:10px;font-weight:600;color:var(--mt)}
+.pdet{background:#fff;border-radius:12px;padding:26px;border:2px solid var(--b);position:relative;overflow:hidden;transition:.3s}
+.pdet::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--b),var(--b2))}
+.pdet h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.pdet .met{font-size:14px;font-weight:700;color:var(--b);font-family:'DM Mono',monospace;margin-bottom:12px}
+.pdet .bod{font-size:14px;color:#334155;line-height:1.7;margin-bottom:14px}
+.tt{display:inline-block;font-size:11px;background:#eff6ff;color:var(--b);padding:4px 12px;border-radius:20px;font-weight:600;margin:2px}
+.prog{display:flex;gap:3px;margin-top:14px}
+.prog div{flex:1;height:4px;border-radius:2px;transition:.3s;cursor:pointer}
+
+/* SEARCH + FILTERS */
+.sb{width:100%;padding:13px 18px;border-radius:10px;border:1px solid var(--bd);font:14px 'DM Sans',sans-serif;outline:0;margin-bottom:14px;transition:.2s}
+.sb:focus{border-color:var(--b);box-shadow:0 0 0 3px rgba(0,114,188,.1)}
+.fr{margin-bottom:8px}
+.fl{font-size:10px;font-weight:700;color:#94a3b8;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:5px}
+.fc{display:flex;gap:5px;flex-wrap:wrap}
+.ch{padding:6px 14px;border:1px solid var(--bd);background:#fff;color:#475569;border-radius:20px;cursor:pointer;font:600 12px 'DM Sans',sans-serif;transition:.15s}
+.ch:hover{border-color:#94a3b8}
+.ch.bl.on{background:var(--b);color:#fff;border-color:transparent}
+.ch.gr.on{background:var(--g);color:#fff;border-color:transparent}
+.ch.pu.on{background:var(--p);color:#fff;border-color:transparent}
+.stb{background:var(--b);border-radius:10px;padding:10px 18px;color:#fff;display:flex;justify-content:space-between;align-items:center;margin:14px 0 16px;flex-wrap:wrap;gap:6px}
+.stb .ct{font-weight:700;font-size:15px;opacity:1}
+.stb .me{font-size:12px;opacity:.8}
+
+/* CHARTS - pure CSS */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+@media(max-width:600px){.cg{grid-template-columns:1fr}}
+.cc{background:#fff;border-radius:10px;padding:14px;border:1px solid var(--bd)}
+.ct2{font-size:11px;font-weight:700;color:var(--mt);margin-bottom:10px}
+.bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.bar-label{font-size:10px;color:var(--mt);width:70px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;height:18px;background:#f1f5f9;border-radius:4px;overflow:hidden;position:relative}
+.bar-fill{height:100%;border-radius:4px;transition:width .5s ease;display:flex;align-items:center;justify-content:flex-end;padding-right:6px}
+.bar-val{font-size:9px;color:#fff;font-weight:700}
+.donut-wrap{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.donut-item{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--mt)}
+.donut-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* FINDINGS */
+.fc2{background:#fff;border-radius:10px;padding:14px 16px;border:1px solid var(--bd);cursor:pointer;transition:.15s;margin-bottom:6px}
+.fc2:hover{border-color:#94a3b8}
+.fc2.ex{border:2px solid var(--b)}
+.ft{font-size:13px;line-height:1.6;color:#334155;flex:1}
+.fm{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.tg{font-size:10px;padding:2px 8px;border-radius:8px;font-weight:600}
+.tg-t{color:var(--b);background:#eff6ff}
+.tg-g{color:var(--p);background:#f3e8ff}
+.ts{font-size:9px;padding:2px 7px;border-radius:10px;font-weight:600}
+.ts-k{background:#dcfce7;color:#166534}
+.ts-f{background:#fef3c7;color:#92400e}
+.ts-d{background:#e0f2fe;color:#075985}
+.ts-e{background:#fce7f3;color:#9d174d}
+.ts-o{background:#ede9fe;color:#5b21b6}
+.sb2{display:flex;gap:2px;margin:6px 0}
+.sd{width:28px;height:5px;border-radius:3px}
+.ed{margin-top:12px;padding-top:12px;border-top:1px solid #f1f5f9;font-size:12px;color:var(--mt);line-height:1.6}
+
+/* CHAINS */
+.cc2{background:#fff;border-radius:10px;padding:16px 20px;border:1px solid var(--bd);cursor:pointer;margin-bottom:8px;transition:.15s}
+.cc2:hover{border-color:#94a3b8}
+.cc2.ex{border:2px solid var(--b)}
+.cf{font-size:13px;font-weight:600;color:var(--tx);line-height:1.5;flex:1}
+.ceq{font-size:10px;background:#eff6ff;color:var(--b);padding:4px 10px;border-radius:20px;font-weight:700;white-space:nowrap}
+.cdl{margin-top:14px;padding-top:14px;border-top:1px dashed #cbd5e1}
+.ql{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.qb{font-size:13px;color:#334155;font-style:italic;background:#fef2f2;padding:12px 16px;border-radius:8px;border-left:3px solid var(--r);line-height:1.6;margin-bottom:12px}
+.ig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:500px){.ig{grid-template-columns:1fr}}
+.ic{padding:10px 14px;border-radius:8px;font-size:13px}
+.ic-i{background:#f0fdf4}.ic-s{background:#faf5ff}
+.icl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+
+.foot{text-align:center;padding:32px 20px;background:linear-gradient(135deg,var(--dk),var(--dk2));color:#fff;margin-top:40px;border-radius:12px}
+.foot h3{font-size:18px;font-weight:800;margin-bottom:4px}
+.foot .fi{font-size:12px;opacity:.5}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:20px}
+.tgrid>div{background:#fff;border-radius:10px;padding:14px;border:1px solid var(--bd)}
+.tgrid .tc{font-size:12px;font-weight:700;color:var(--b);margin-bottom:3px}
+.tgrid .tv{font-size:12px;color:var(--mt)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+<script crossorigin src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+<script>
+const e=React.createElement,{useState,useMemo,useEffect,useRef}=React;
+const PC=["#0072BC","#1CABE2","#F7A600","#00833D","#E2231A","#6B21A8","#334155"];
+const TH=["All","Healthcare","GBV","Youth","Maternal","Climate","Community","Policy","Disability","Capacity"];
+const SR=["All","KII","FGD","Document","Evaluation","Observation"];
+const GN=["All","Women & Girls","Humanitarian","Child Marriage","Ethnic Minority","Marginalized","General"];
+
+const F=[
+{id:1,t:"Service accessibility improved through institutionalized police desks for GBV and mobile clinics in emergencies. Community engagement increased access among indigenous and ethnic groups.",th:["Healthcare","GBV","Community"],sr:["KII","FGD","Document","Evaluation","Observation"],g:"Ethnic Minority",s:5},
+{id:2,t:"Programs target diverse needs: youth centers, \u201cChampions of Change,\u201d \u201cGirl Shine\u201d modules, entrepreneurship for vulnerable people in development and humanitarian contexts.",th:["Youth","Capacity"],sr:["KII","FGD","Document","Observation"],g:"Women & Girls",s:4},
+{id:3,t:"Capacity building ongoing but uneven. Training for volunteers on GBV prevention. Harmonized approaches in child marriage and data collection sectors.",th:["GBV","Capacity"],sr:["KII","FGD","Document","Evaluation"],g:"Child Marriage",s:4},
+{id:4,t:"Policy formulation strong but enforcement weak. National plans reference UNFPA work but implementation faces barriers at subnational level.",th:["Policy"],sr:["KII","Document"],g:"General",s:2},
+{id:5,t:"Partial adaptation for people with disabilities \u2014 some support exists but systemic accessibility gaps remain across programmes.",th:["Disability","Healthcare"],sr:["FGD","KII","Document"],g:"Marginalized",s:3},
+{id:6,t:"Vulnerable groups involved in community programme design, but meaningful participation in strategic decisions remains limited.",th:["Community","Policy"],sr:["KII","FGD","Document"],g:"Women & Girls",s:3},
+{id:7,t:"Santal Project built trust within indigenous community since 2020, increasing maternal and reproductive health service utilization.",th:["Maternal","Healthcare","Community"],sr:["FGD","Document","Observation"],g:"Ethnic Minority",s:3},
+{id:8,t:"Youth Monitoring Matrix provides quarterly data on adolescent programme coverage in Cox\u2019s Bazar humanitarian setting.",th:["Youth","Healthcare"],sr:["KII","Document"],g:"Humanitarian",s:2},
+{id:9,t:"Awareness campaigns in camps address menstrual hygiene, reproductive health, and child marriage prevention in refugee settings.",th:["Youth","Community","Healthcare"],sr:["KII","FGD","Document"],g:"Humanitarian",s:3},
+{id:10,t:"SRHR services for sex workers integrated into government health facilities within UBRAF for HIV/AIDS.",th:["Healthcare","Policy"],sr:["KII","Document"],g:"Marginalized",s:2},
+{id:11,t:"Recognized need for attention to women in sex work, transgender communities, people with disabilities. Programming coverage uneven.",th:["Healthcare","Disability"],sr:["KII","Document"],g:"Marginalized",s:2},
+{id:12,t:"Limited reproductive services in disaster-prone coastal areas. Distance, cost, cultural barriers compound access challenges.",th:["Healthcare","Climate"],sr:["KII","FGD","Document"],g:"Women & Girls",s:3},
+{id:13,t:"Training on GBV prevention, safe referral pathways, clinical management of rape. Community health workers as first responders.",th:["GBV","Capacity","Healthcare"],sr:["FGD","KII","Document"],g:"Humanitarian",s:3},
+{id:14,t:"MPDSR and fistula programs integrating into government systems. Eight SRHR indicators now in DHIS2.",th:["Maternal","Policy","Healthcare"],sr:["KII","Document"],g:"Women & Girls",s:2},
+{id:15,t:"\u2018Komolful Pharmacy\u2019 trains female pharmacists expanding SRH access including child marriage prevention.",th:["Healthcare","Maternal","Capacity"],sr:["KII","Document"],g:"Women & Girls",s:2},
+{id:16,t:"Climate change increasing waterborne diseases, heat stress during pregnancy, reduced maternal care during monsoon.",th:["Climate","Maternal","Healthcare"],sr:["KII","FGD","Document"],g:"Women & Girls",s:3},
+{id:17,t:"Street dramas in Sunamganj: maternal health, disaster preparedness, child marriage. 500+ attend each performance.",th:["Community","Maternal","Climate"],sr:["FGD","Observation","Document"],g:"Women & Girls",s:3},
+{id:18,t:"GBV sub-sector in Cox\u2019s Bazar leads response for 950,000+ Rohingya. Case management, safe spaces, referral systems.",th:["GBV","Healthcare"],sr:["KII","Document","Evaluation"],g:"Humanitarian",s:3},
+{id:19,t:"Child marriage prevention (GPECM II) shows results but sustainability concerns post-project. Committees struggle without funding.",th:["Youth","Community","Policy"],sr:["FGD","KII","Evaluation"],g:"Child Marriage",s:3},
+{id:20,t:"Digital referral system under development. Mobile medical teams reaching riverine and char communities.",th:["Healthcare","Capacity"],sr:["KII","Document"],g:"General",s:2},
+{id:21,t:"Full scholarships for ethnic minority girls in midwifery from tea garden communities.",th:["Maternal","Capacity"],sr:["KII","Document"],g:"Ethnic Minority",s:2},
+{id:22,t:"Menstrual hygiene programmes face cultural resistance. Adolescent girls report shame discussing menstruation.",th:["Youth","Healthcare","Community"],sr:["FGD","KII"],g:"Women & Girls",s:2},
+{id:23,t:"MISP readiness assessments in climate-vulnerable districts. Pre-positioned emergency kits in Bagerhat and Sunamganj.",th:["Climate","Maternal","Healthcare"],sr:["KII","Document"],g:"Humanitarian",s:2},
+{id:24,t:"RMG factory programmes integrate GBV awareness and SRH, reaching women workers lacking healthcare access.",th:["GBV","Healthcare","Community"],sr:["FGD","KII","Document"],g:"Women & Girls",s:3},
+{id:25,t:"Data disaggregation improved but incomplete. Age/sex/disability data collection inconsistent, limiting intersectional analysis.",th:["Policy","Capacity"],sr:["KII","Document","Evaluation"],g:"General",s:3},
+{id:26,t:"Women-friendly spaces in Cox\u2019s Bazar: psychosocial support, dignity kits, GBV case management. 12,000+ served annually.",th:["GBV","Healthcare"],sr:["KII","Document"],g:"Humanitarian",s:2},
+{id:27,t:"Community volunteer supports 75 families in climate-vulnerable Sunamganj for family planning and maternal referrals.",th:["Community","Maternal","Climate"],sr:["Observation","Document"],g:"Women & Girls",s:2},
+{id:28,t:"Climate-SRHR integration nascent. Pilots in Bagerhat/Sunamganj exist but systematic integration limited.",th:["Climate","Healthcare","Policy"],sr:["KII","Document"],g:"General",s:2},
+{id:29,t:"Volunteer attrition: community health volunteers discontinue due to lack of financial incentives.",th:["Community","Capacity"],sr:["FGD","KII"],g:"General",s:2},
+{id:30,t:"VAW survey excluded disability data \u2014 critical evidence gap for GBV among women with disabilities.",th:["GBV","Disability","Policy"],sr:["KII","Document"],g:"Marginalized",s:2},
+];
+
+const CH=[
+{f:"Full scholarships for ethnic minority girls in midwifery from tea garden communities.",q:"\"We provided full scholarships to about 13-14 girls from ethnic minority communities like tea garden workers.\"",w:"UNFPA Personnel",src:"KII with UNFPA Dhaka, p. 48",eq:"Relevance"},
+{f:"Community fistula advocates support identification of fistula cases in rural communities.",q:"\"Community fistula advocates also supported the identification of fistula cases.\"",w:"Programme Document",src:"Fistula Annual Report 2024, p. 10",eq:"Relevance"},
+{f:"\u2018Komolful Pharmacy\u2019 trains female pharmacists expanding SRH access and referrals.",q:"\"The focus of 418 trainings was pharmacy as a service, referral counseling, and referral.\"",w:"UNFPA Staff",src:"KII with UNFPA Dhaka, p. 115",eq:"Relevance"},
+{f:"Community health workers create awareness and facilitate SRH referrals in underserved areas.",q:"\"We did community mobilization, used community health workers to create awareness, and facilitated referrals.\"",w:"UNFPA Staff",src:"KII with UNFPA Dhaka, p. 85",eq:"Relevance"},
+{f:"Digital referral system under development. Mobile medical teams deployed to riverine communities.",q:"\"Regarding establishing a digital referral system, development partners like UNFPA are working on it.\"",w:"DGHS Official",src:"KII with health officials, Dhaka, p. 166",eq:"Relevance"},
+{f:"Rural girls reluctant to visit male doctors, creating barriers to reproductive healthcare.",q:"\"Girls from villages who are afraid to go to doctors \u2014 they feel shy to go to men.\"",w:"Pharmacy Associate",src:"KII Bagerhat, Jun 29, p. 651",eq:"Relevance"},
+{f:"During floods, pregnant women cannot reach health facilities. Home deliveries without skilled attendance.",q:"\"During floods, pregnant women can\u2019t reach the health center. They deliver at home with no skilled attendant.\"",w:"Community Health Worker",src:"FGD Sunamganj field team",eq:"Effectiveness"},
+{f:"Wheelchair users face severe barriers: steps, narrow doors, no ramps at health facilities.",q:"\"She\u2019s saying if you die, I will be happier. Such pain. The wheelchair can\u2019t enter.\"",w:"Disabled Women\u2019s Group",src:"FGD with Disabled Women, p. 736",eq:"Relevance"},
+{f:"Over half of deliveries in flood-prone Sunamganj at home. Cultural norms restrict women\u2019s mobility.",q:"\"When floodwater rises, we cannot go anywhere. The baby comes and we manage ourselves.\"",w:"Community Member",src:"Field observation, Bodipur",eq:"Effectiveness"},
+{f:"Eight SRHR indicators now integrated into DHIS2, strengthening national health information.",q:"\"Eight out of fourteen SRHR indicators are integrated into the DHIS2 platform as of 2024.\"",w:"DGHS Official",src:"KII with health officials, Dhaka",eq:"Capacity"},
+];
+
+const PI=[
+{n:"01",t:"Ingest",fl:"Document Ingestion",d:"300+ programme documents, evaluation reports, and national policy papers fed into AI pipeline. Bengali KII audio transcribed and translated simultaneously.",tools:["Google Gemini","NotebookLM"],m:300,ml:"docs",c:"#0072BC"},
+{n:"02",t:"Extract",fl:"AI Extraction",d:"AI extracts findings mapped to 8 evaluation questions. Each includes verbatim quote, page reference, informant type, and thematic tags.",tools:["Google Gemini","Claude AI","Structured prompts"],m:546,ml:"findings",c:"#1CABE2"},
+{n:"03",t:"Structure",fl:"Evidence Matrix",d:"Evidence populates structured matrix: Source \u2192 Evidence \u2192 Sub-Finding \u2192 Finding \u2192 Conclusion \u2192 Recommendation. 1,078 rows across 141 tables. Every cell traceable.",tools:["Structured sheets","Quality protocols"],m:1078,ml:"rows",c:"#00833D"},
+{n:"04",t:"Validate",fl:"Triangulation",d:"Each finding cross-validated across 2+ independent source types. Contradictions flagged. 527 triangulation entries verified systematically.",tools:["Cross-referencing","Evidence scoring"],m:527,ml:"verified",c:"#F7A600"},
+{n:"05",t:"QA",fl:"Human Review",d:"Every AI output human-reviewed. 89 audit trail comments from Evaluation Reference Group processed. Matrix-report consistency analysis conducted.",tools:["Audit trail","Peer review","Consistency check"],m:89,ml:"audits",c:"#E2231A"},
+{n:"06",t:"Produce",fl:"Outputs",d:"Published visualizations (9 figures, 6 graphics, 8 tables), knowledge products, thematic briefs, and interactive dashboards produced from the evidence matrix.",tools:["Power BI","Tableau","Python","Adobe"],m:23,ml:"outputs",c:"#6B21A8"},
+];
+
+function AnimN({n}){
+  var ref=useRef(null),started=useRef(false);
+  var _s=useState(0),v=_s[0],setV=_s[1];
+  useEffect(function(){
+    var obs=new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting&&!started.current){
+        started.current=true;var s=Date.now();
+        var tick=function(){var p=Math.min((Date.now()-s)/1200,1);setV(Math.floor(p*n));if(p<1)requestAnimationFrame(tick)};tick();
+      }
+    },{threshold:0.3});
+    if(ref.current)obs.observe(ref.current);
+    return function(){obs.disconnect()};
+  },[n]);
+  return e("span",{ref:ref},v.toLocaleString());
+}
+
+function HBar({data,max,color}){
+  if(!max)max=Math.max.apply(null,data.map(function(d){return d.v}));
+  return e("div",null,data.map(function(d,i){
+    return e("div",{key:i,className:"bar-row"},
+      e("div",{className:"bar-label"},d.n),
+      e("div",{className:"bar-track"},
+        e("div",{className:"bar-fill",style:{width:Math.max(d.v/max*100,2)+"%",background:color||PC[i%PC.length]}},
+          e("span",{className:"bar-val"},d.v)
+        )
+      )
+    );
+  }));
+}
+
+function srcCls(s){return"ts "+(s==="KII"?"ts-k":s==="FGD"?"ts-f":s==="Observation"?"ts-o":s==="Evaluation"?"ts-e":"ts-d")}
+
+function App(){
+  var _sec=useState("pipeline"),sec=_sec[0],setSec=_sec[1];
+  var _ps=useState(0),ps=_ps[0],setPs=_ps[1];
+  var _tf=useState("All"),tf=_tf[0],setTf=_tf[1];
+  var _sf=useState("All"),sf=_sf[0],setSf=_sf[1];
+  var _gf=useState("All"),gf=_gf[0],setGf=_gf[1];
+  var _q=useState(""),q=_q[0],setQ=_q[1];
+  var _exp=useState(null),exp=_exp[0],setExp=_exp[1];
+
+  var fil=useMemo(function(){return F.filter(function(f){
+    if(tf!=="All"&&f.th.indexOf(tf)<0)return false;
+    if(sf!=="All"&&f.sr.indexOf(sf)<0)return false;
+    if(gf!=="All"&&f.g!==gf)return false;
+    if(q&&f.t.toLowerCase().indexOf(q.toLowerCase())<0)return false;
+    return true;
+  })},[tf,sf,gf,q]);
+
+  var tc=useMemo(function(){var c={};fil.forEach(function(f){f.th.forEach(function(t){c[t]=(c[t]||0)+1})});return Object.keys(c).sort(function(a,b){return c[b]-c[a]}).map(function(k){return{n:k,v:c[k]}})},[fil]);
+  var gc=useMemo(function(){var c={};fil.forEach(function(f){c[f.g]=(c[f.g]||0)+1});return Object.keys(c).sort(function(a,b){return c[b]-c[a]}).map(function(k){return{n:k,v:c[k]}})},[fil]);
+
+  return e("div",null,
+    e("div",{className:"hero"},e("div",{className:"w"},
+      e("div",{className:"lb"},"Interactive Analytical Portfolio"),
+      e("h1",null,"Rafi Jahin"),
+      e("p",{className:"sub"},"Secondary Data Analysis \u00b7 AI-Assisted Evidence Synthesis \u00b7 Gender-Disaggregated Analysis \u00b7 Data Visualization"),
+      e("p",{className:"ct"},"rafijahinn@gmail.com \u00b7 linkedin.com/in/rafijahin \u00b7 Dhaka, Bangladesh"),
+    )),
+
+    e("div",{className:"nav"},e("div",{className:"w"},e("div",{className:"nav-i"},
+      [{id:"pipeline",l:"\ud83e\udd16 AI Pipeline"},{id:"explore",l:"\ud83d\udd0d Evidence Explorer"},{id:"chains",l:"\ud83d\udd17 Evidence Chains"},{id:"about",l:"About"}].map(function(t){
+        return e("button",{key:t.id,className:"nb"+(sec===t.id?" on":""),onClick:function(){setSec(t.id);setExp(null)}},t.l)
+      })
+    ))),
+
+    e("div",{className:"w"},
+
+      sec==="pipeline"&&e("div",{className:"sec"},
+        e("h2",null,"AI-Assisted Evidence Synthesis Pipeline"),
+        e("p",{className:"desc"},"Designed for the UNFPA Bangladesh Country Programme Evaluation 2025. Formally acknowledged in the published report. Click each stage to explore the methodology."),
+        e("div",{className:"disc"},
+          e("p",null,"\u201cAI tools were used to support the evaluation by assisting with basic information retrieval, data organization, and initial evidence triangulation. All AI-generated outputs were subject to human verification and review.\u201d"),
+          e("div",{className:"s"},"\u2014 UNFPA Bangladesh CPE 2025, Published Report"),
+        ),
+        e("div",{className:"pf"},PI.map(function(p,i){
+          return e("div",{key:i,className:"pn",onClick:function(){setPs(i)}},
+            e("div",{className:"pd"+(ps===i?" on":""),style:{background:p.c}},p.n),
+            e("div",{className:"pl"},p.t),
+            e("div",{className:"pm"},e(AnimN,{n:p.m})," ",e("span",null,p.ml)),
+          )
+        })),
+        e("div",{className:"pdet"},
+          e("h3",null,PI[ps].fl),
+          e("div",{className:"met"},PI[ps].m,"+ ",PI[ps].ml),
+          e("div",{className:"bod"},PI[ps].d),
+          e("div",null,PI[ps].tools.map(function(t,i){return e("span",{key:i,className:"tt"},t)})),
+        ),
+        e("div",{className:"prog"},PI.map(function(p,i){return e("div",{key:i,style:{background:i<=ps?p.c:"#e2e8f0"},onClick:function(){setPs(i)}})})),
+      ),
+
+      sec==="explore"&&e("div",{className:"sec"},
+        e("h2",null,"Evidence Explorer"),
+        e("p",{className:"desc"},"Filter, search, and drill into findings from the UNFPA Bangladesh CPE 2025. Charts update live as you filter. Every finding is sourced, triangulated, and gender-tagged."),
+        e("input",{className:"sb",value:q,onChange:function(ev){setQ(ev.target.value)},placeholder:"Search findings\u2026 (try: fistula, climate, disability, Cox\u2019s Bazar)"}),
+        e("div",{className:"fr"},e("div",{className:"fl"},"Theme"),e("div",{className:"fc"},TH.map(function(t){return e("button",{key:t,className:"ch bl"+(tf===t?" on":""),onClick:function(){setTf(t)}},t)}))),
+        e("div",{className:"fr"},e("div",{className:"fl"},"Source"),e("div",{className:"fc"},SR.map(function(s){return e("button",{key:s,className:"ch gr"+(sf===s?" on":""),onClick:function(){setSf(s)}},s)}))),
+        e("div",{className:"fr"},e("div",{className:"fl"},"Population"),e("div",{className:"fc"},GN.map(function(g){return e("button",{key:g,className:"ch pu"+(gf===g?" on":""),onClick:function(){setGf(g)}},g)}))),
+        e("div",{className:"stb"},e("span",{className:"ct"},fil.length," findings"),e("span",{className:"me"},tc.length," themes \u00b7 ",gc.length," populations")),
+        e("div",{className:"cg"},
+          e("div",{className:"cc"},e("div",{className:"ct2"},"Thematic Distribution (live)"),e(HBar,{data:tc,color:"#0072BC"})),
+          e("div",{className:"cc"},e("div",{className:"ct2"},"Population Lens (live)"),
+            e("div",{className:"donut-wrap"},gc.map(function(g,i){return e("div",{key:i,className:"donut-item"},e("div",{className:"donut-dot",style:{background:PC[i%PC.length]}}),g.n," (",g.v,")")}))
+          ),
+        ),
+        fil.map(function(f){return e("div",{key:f.id,className:"fc2"+(exp===f.id?" ex":""),onClick:function(){setExp(exp===f.id?null:f.id)}},
+          e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"flex-start",gap:10}},
+            e("div",{className:"ft"},f.t),
+            e("div",{style:{display:"flex",gap:3,flexShrink:0}},f.sr.map(function(s,i){return e("span",{key:i,className:srcCls(s)},s)})),
+          ),
+          e("div",{className:"fm"},
+            f.th.map(function(t,i){return e("span",{key:i,className:"tg tg-t"},t)}),
+            e("span",{className:"tg tg-g"},f.g),
+            e("span",{style:{fontSize:10,color:"#94a3b8",marginLeft:"auto"}},f.s," sources"),
+          ),
+          exp===f.id&&e("div",{className:"ed"},
+            e("div",{style:{fontSize:10,fontWeight:700,color:"#0072BC",marginBottom:3}},"EVIDENCE STRENGTH"),
+            e("div",{className:"sb2"},[1,2,3,4,5].map(function(i){return e("div",{key:i,className:"sd",style:{background:i<=f.s?"#0072BC":"#e2e8f0"}})})),
+            "Supported by ",f.s," source type",f.s>1?"s":"",": ",f.sr.join(", "),". ",f.s>=3?"Strong triangulation across independent sources.":"Primary data collection recommended to strengthen."
+          ),
+        )})
+      ),
+
+      sec==="chains"&&e("div",{className:"sec"},
+        e("h2",null,"Evidence Chain Drill-Down"),
+        e("p",{className:"desc"},"Every claim traces to a verifiable source. Click to reveal the full chain: finding \u2192 direct quote \u2192 informant \u2192 source document + page number."),
+        CH.map(function(c,i){return e("div",{key:i,className:"cc2"+(exp==="c"+i?" ex":""),onClick:function(){setExp(exp==="c"+i?null:"c"+i)}},
+          e("div",{style:{display:"flex",justifyContent:"space-between",alignItems:"center",gap:10}},
+            e("div",{className:"cf"},c.f),
+            e("span",{className:"ceq"},"EQ: ",c.eq),
+          ),
+          exp==="c"+i&&e("div",{className:"cdl"},
+            e("div",{className:"ql",style:{color:"#E2231A"}},"\ud83d\udcac DIRECT QUOTE"),
+            e("div",{className:"qb"},c.q),
+            e("div",{className:"ig"},
+              e("div",{className:"ic ic-i"},e("div",{className:"icl",style:{color:"#00833D"}},"\ud83d\udc64 Informant"),c.w),
+              e("div",{className:"ic ic-s"},e("div",{className:"icl",style:{color:"#6B21A8"}},"\ud83d\udcc4 Source"),c.src),
+            ),
+          ),
+        )})
+      ),
+
+      sec==="about"&&e("div",{className:"sec"},
+        e("h2",null,"About This Portfolio"),
+        e("div",{style:{background:"#fff",borderRadius:12,padding:22,border:"1px solid #e2e8f0",marginBottom:16}},
+          e("p",{style:{fontSize:14,lineHeight:1.8,color:"#334155"}},
+            "Interactive portfolio for the ",e("strong",null,"Humanitarian Information Management Consultant")," position at UN Women (Job ID: 32653). All data from the ",e("strong",null,"UNFPA Bangladesh CPE 2025")," \u2014 anonymized. This portfolio demonstrates interactive web-based visualization and evidence exploration capability."
+          ),
+        ),
+        e("div",{className:"tgrid"},
+          [{c:"Analysis",v:"SPSS, Python, R, NVivo"},{c:"Visualization",v:"Power BI, Tableau, Streamlit"},{c:"Design",v:"Adobe Illustrator, InDesign, Canva"},{c:"AI Tools",v:"Claude AI, Gemini, NotebookLM"},{c:"Humanitarian",v:"HDX, REACH, ACAPS"},{c:"Web",v:"React, GitHub Pages"}].map(function(x,i){
+            return e("div",{key:i},e("div",{className:"tc"},x.c),e("div",{className:"tv"},x.v))
+          })
+        ),
+        e("div",{className:"foot"},
+          e("h3",null,"Rafi Jahin"),
+          e("div",{className:"fi"},"rafijahinn@gmail.com \u00b7 linkedin.com/in/rafijahin \u00b7 +8801886541004"),
+        ),
+      ),
+    ),
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(e(App));
+</script>
+</body>
+</html>
