@@ -110,7 +110,7 @@ h1,h2{letter-spacing:-.022em;line-height:1.1;font-weight:700;text-wrap:balance}
 .advice{background:var(--soft);padding-block:64px}
 .advice h2{font-size:34px}
 .advice .lead{margin-top:10px;color:var(--mut)}
-.advice ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
+.advice ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:44px}
 .advice li{border-top:1px solid #c3ccca}
 .advice li button{display:grid;grid-template-columns:34px minmax(0,1fr);width:100%;text-align:left;border:0;background:none;padding:16px 0;line-height:1.4}
 .advice li button:hover span{text-decoration:underline;text-underline-offset:3px}
@@ -152,7 +152,7 @@ h1,h2{letter-spacing:-.022em;line-height:1.1;font-weight:700;text-wrap:balance}
 /* search */
 .page{padding-block:36px 72px}
 .page h1{font-size:34px}
-.page .lead{margin-top:10px;color:var(--mut);max-width:64ch}
+.page .lead{margin-top:10px;color:var(--mut);max-width:74ch}
 .find{margin-top:22px}
 .find input{width:100%;font-size:20px;padding:14px 16px;border:1.5px solid var(--ink);border-radius:4px}
 .sel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}
@@ -173,24 +173,38 @@ h1,h2{letter-spacing:-.022em;line-height:1.1;font-weight:700;text-wrap:balance}
 .k.G{color:var(--G)}
 .two aside{position:sticky;top:57px;max-height:calc(100vh - 57px);overflow:auto;padding:20px 4px 24px 0}
 .inline{padding:18px 4px 22px;border-bottom:1px solid var(--line)}
-.trail{list-style:none;margin:0;padding:0}
-.trail>li{position:relative;padding:0 0 18px 26px}
-.trail>li::before{content:"";position:absolute;left:5px;top:10px;bottom:-8px;width:2px;background:var(--line)}
-.trail>li:last-child::before{display:none}
-.trail>li::after{content:"";position:absolute;left:0;top:6px;width:12px;height:12px;border:2px solid var(--acc);background:#fff;border-radius:50%}
-.trail>li.here::after{background:var(--acc)}
-.trail b.s{display:block;font-size:14px;color:var(--mut);font-weight:500}
-.trail p,.trail ul{font-size:16px;line-height:1.42}
-.trail .here p{font-size:19px;font-weight:600;line-height:1.32}
-.trail .btn{margin-top:12px;font-size:16px;padding:10px 16px}
-.trail ul{list-style:none;margin:2px 0 0;padding:0}
-.trail ul li{padding:3px 0}
-/* recommendation */
-.back{margin-bottom:18px;font-size:16px}
-.con{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;border-top:1px solid var(--line);padding:22px 0}
-.con h2{font-size:20px;line-height:1.3;letter-spacing:-.01em}
-.con ul{list-style:none;margin:0;padding:0}
-.con li{padding:0 0 10px}
+.num{font-size:14.5px;color:var(--mut)}
+.say{font-size:20px;line-height:1.32;font-weight:600;letter-spacing:-.008em}
+.from{font-size:15px;color:var(--mut);margin:6px 0 12px}
+.two .btn,.inline .btn,#chain .btn{font-size:16px;padding:9px 15px}
+.num+.say{margin-top:4px}
+aside h3,.inline h3{font-size:15px;color:var(--mut);font-weight:500;margin-top:22px}
+details{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+summary{cursor:pointer;color:var(--acc);font-weight:600}
+details ul{list-style:none;margin:8px 0 0;padding:0;font-size:16px;line-height:1.42}
+details li{padding:5px 0}
+/* advice path */
+.path{display:grid;grid-template-columns:248px minmax(0,1fr);gap:48px;margin-top:24px;align-items:start}
+#rail,#chain,.alts{list-style:none;margin:0;padding:0}
+#rail{position:sticky;top:76px}
+#rail button{display:block;width:100%;text-align:left;border:0;border-left:4px solid var(--line);background:none;padding:10px 14px;line-height:1.3;color:var(--mut)}
+#rail button:hover{color:var(--ink);background:var(--soft)}
+#rail button[aria-current]{border-color:var(--acc);color:var(--ink);font-weight:600}
+.pick{display:none}
+#chain>li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px;padding:0 0 22px 28px;position:relative}
+#chain>li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--acc)}
+#chain>li::after{content:"";position:absolute;left:6px;top:24px;bottom:0;width:2px;background:#b9c9c5}
+#chain>li:last-child::after{display:none}
+.ask b{display:block;font-size:17px;line-height:1.35}
+.ask small{font-size:14px;color:var(--mut)}
+.ask small a{color:inherit}
+#chain .top1 .say{font-size:26px;line-height:1.2;letter-spacing:-.018em;font-weight:700}
+.more{font-size:15.5px;margin-top:6px}
+.btn+.more{margin:0 0 0 16px}
+.alts{margin-top:10px;border-top:1px solid var(--line)}
+.alts button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:10px 8px;line-height:1.35;font-size:16px}
+.alts button:hover{background:var(--soft);text-decoration:underline;text-underline-offset:3px}
+.note{font-size:14px;color:var(--mut);padding-left:28px}
 /* about */
 .prose{max-width:68ch}
 .prose h2{font-size:23px;margin:34px 0 8px}
@@ -210,9 +224,17 @@ html{scroll-padding-top:96px}
 .by{font-size:12.5px}
 .brand{font-size:17px}
 .hero .units{gap:8px 3px}
-.scene .wrap,.con,.advice ol{grid-template-columns:minmax(0,1fr)}
+.scene .wrap,.advice ol,.path{grid-template-columns:minmax(0,1fr)}
+.path{gap:22px;margin-top:18px}
+#rail{display:none}
+.pick{display:block;font-size:14px;color:var(--mut)}
+.pick select{display:block;width:100%;margin-top:4px;padding:12px 10px;border:1.5px solid var(--ink);border-radius:4px;background:#fff;color:var(--ink);font-size:17px;font-weight:600}
+#chain>li{grid-template-columns:minmax(0,1fr);gap:6px;padding-bottom:26px}
+#chain .top1 .say{font-size:23px}
+.say{font-size:18.5px}
+.btn+.more{display:block;margin:12px 0 0}
+.top nav{gap:17px}
 .scene .wrap{gap:26px;padding-block:40px;min-height:0}
-.con{gap:12px}
 .hero .wrap{padding-block:26px 32px}
 .hero h1{font-size:30px}
 .hero h2{font-size:19px;margin-top:16px;padding-top:16px}
@@ -243,7 +265,7 @@ html{scroll-padding-top:96px}
 <svg class="sr" aria-hidden="true"><symbol id="person" viewBox="0 0 10 23"><circle cx="5" cy="3" r="2.7"/><path d="M1 9.2C1 7.8 2 7 3.2 7h3.6C8 7 9 7.8 9 9.2V16H7.7v7H5.4v-6.4h-.8V23H2.3v-7H1z"/></symbol><symbol id="baby" viewBox="0 0 18 25"><circle cx="9" cy="5" r="4.4"/><path fill-rule="evenodd" d="M9 10.300c4 0 6.600 1.400 6.600 4 0 5-2.800 10.400-6.600 10.400S2.400 19.300 2.400 14.300c0-2.600 2.600-4 6.600-4zM3.800 12.300l8.700 9.500 1.100-1.300-8.500-9.200z"/></symbol><symbol id="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.4"/><text x="10" y="14.6" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">$</text></symbol></svg>
 <header class="top"><div class="wrap">
 <button class="brand" data-v="findings">Evaluation Explorer</button>
-<nav aria-label="Main"><button data-v="findings">Findings</button><button data-v="map">Map</button><button data-v="search">Search</button><button data-v="about">About</button></nav>
+<nav aria-label="Main"><button data-v="findings">Findings</button><button data-v="map">Map</button><button data-v="advice">Advice</button><button data-v="search">Search</button><button data-v="about">About</button></nav>
 <span class="by">Working demo by Rafi Jahin</span>
 </div></header>
 <main>
@@ -256,14 +278,18 @@ html{scroll-padding-top:96px}
 <div class="bar"><strong id="count" aria-live="polite"></strong><button class="lk" id="clear" hidden>Clear</button><button class="lk" id="csv">Download as a spreadsheet</button></div>
 <div class="two"><ol class="res" id="res"></ol><aside id="trail" aria-label="Where this finding leads"></aside></div>
 </div></section>
-<section id="v-rec" hidden><div class="wrap page" id="rec"></div></section>
+<section id="v-advice" hidden><div class="wrap page">
+<h1>What should change next?</h1><p class="lead">The evaluators gave nine pieces of advice. Choose one and follow it back to its proof.</p>
+<div class="path"><ol id="rail" aria-label="The nine pieces of advice"></ol><label class="pick">Choose a piece of advice<select id="railsel"></select></label>
+<div><ol id="chain" aria-live="polite"></ol><p class="note">The links between these steps come from the report. I chose which path you see first.</p></div></div>
+</div></section>
 <section id="v-about" hidden><div class="wrap page"><div class="prose">
 <h1>About this demo</h1>
 <p class="lead">UNFPA is the UN agency for reproductive health. An independent team evaluated its Bangladesh programme for 2022 to 2026, and the report is dated December 2025. I was the Young and Emerging Evaluator on that team.</p>
 <h2>The problem</h2>
 <p>The proof behind the report is a 231-page annex. Its main table alone runs to 116 pages. Someone with one question and ten minutes cannot use it.</p>
 <h2>What I built from it</h2>
-<ul><li><b>Findings</b> shows seven facts as charts you can move.</li><li><b>Map</b> puts the report's district facts in their place.</li><li><b>Search</b> holds all 140 sub-findings. Each is tagged by topic, people, source and result, and opens the PDF at the right page.</li><li><b>Recommendations</b> can be followed back to the findings under them, using the links printed in the report.</li></ul>
+<ul><li><b>Findings</b> shows seven facts as charts you can move.</li><li><b>Map</b> puts the report's district facts in their place.</li><li><b>Search</b> holds all 140 sub-findings. Each is tagged by topic, people, source and result, and opens the PDF at the right page.</li><li><b>Advice</b> takes each recommendation back to its proof in four short steps, using the links printed in the report.</li></ul>
 <h2>Why it works this way</h2>
 <ul>
 <li>You can place your own estimate before you see a figure. In <a href="https://idl.uw.edu/papers/explaining-the-gap" target="_blank" rel="noopener">a 2017 experiment</a>, people who predicted data first remembered and understood it better. You never have to: the answer is always one press away.</li>
@@ -362,7 +388,7 @@ function wireScene(s,i){const el=scene(i),sl=el.querySelector("[role=slider]");i
   sl.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();return reveal(i)}
     const k={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1,PageUp:10,PageDown:-10}[e.key];if(!k)return;e.preventDefault();
     setEst(i,(est[i]??(s.t=="line"?s.real[0]:s.t=="bar"?s.max/2:0))+k*(s.step||1))})}
-function initFindings(){$("#v-findings").innerHTML=SCENES.map(sceneHtml).join("")+`<div class="advice"><div class="wrap"><h2>What the evaluators advised</h2><p class="lead">Nine recommendations. Open one to see the findings it rests on.</p><ol>${Object.keys(D.r).map(r=>`<li><button data-rec="${r}"><b>${r}</b><span>${esc(D.r[r].x)}</span></button></li>`).join("")}</ol><div class="next"><button class="btn" data-v="map">See it on the map</button><button class="btn line" data-v="search">Search all 140 findings</button></div></div></div>`;
+function initFindings(){$("#v-findings").innerHTML=SCENES.map(sceneHtml).join("")+`<div class="advice"><div class="wrap"><h2>What should change next?</h2><p class="lead">The evaluators gave nine pieces of advice. Choose one and follow it back to its proof.</p><ol>${Object.keys(D.r).map(r=>`<li><button data-rec="${r}"><b>${r}</b><span>${SHORT[r]}</span></button></li>`).join("")}</ol></div></div>`;
   SCENES.forEach(wireScene)}
 
 /* Map page. K9 = people in 100 who knew what causes violence against women, 2023 survey in nine districts (annex p.184). */
@@ -449,12 +475,9 @@ D.e.forEach(e=>{e.show=(e.id+" "+e.x+" "+e.t.map(t=>T[t]).join(" ")+" "+e.g.join
 const st={q:"",t:"",g:"",k:"",s:"",sel:null};let cur=[];
 const terms=()=>st.q.toLowerCase().split(/[^a-z0-9.]+/).filter(Boolean).map(w=>ALIAS[w]||(w.length>4?w.replace(/(ies|es|s)$/,""):w));
 const pass=(e,ts)=>ts.every(w=>e.hay.includes(" "+w))&&(!st.t||e.t.includes(st.t))&&(!st.g||e.g.includes(st.g))&&(!st.k||e.k==st.k)&&(!st.s||e.s[st.s]);
-function trail(e){const cs=consOf(e.f),rs=recsOf(cs);
-  return `<ol class="trail"><li class="here"><b class="s">Sub-finding ${e.id}, <span class="k ${e.k}">${KN[e.k].toLowerCase()}</span></b><p>${esc(e.x)}</p>${ext(ANN,e.p,"Open page "+e.p+" of the annex","btn")}</li>
-<li><b class="s">Evidence under it</b><p>${e.n} piece${e.n>1?"s":""}, from ${Object.keys(S).filter(s=>e.s[s]).map(s=>S[s].toLowerCase()).join(", ")||"named documents"}.</p></li>
-<li><b class="s">It supports finding ${e.f}</b><p>${esc(D.f[e.f])}</p></li>
-<li><b class="s">Conclusions drawn from it</b><ul>${cs.map(c=>`<li>${esc(D.c[c].x)} ${ext(REP,D.c[c].p,"Report, page "+D.c[c].p)}</li>`).join("")}</ul></li>
-<li><b class="s">Recommendations that follow</b><ul>${rs.map(r=>`<li><button class="lk" data-rec="${r}">${esc(D.r[r].x)}</button></li>`).join("")}</ul></li></ol>`}
+function trail(e){const cs=consOf(e.f),rs=recsOf(cs),fold=(t,l)=>l.length?`<details><summary>${t}</summary><ul>${l.join("")}</ul></details>`:"";
+  return `<p class="num">Sub-finding ${e.id}, <span class="k ${e.k}">${KN[e.k].toLowerCase()}</span></p><p class="say">${esc(e.x)}</p><p class="from">${sources(e)}</p>${ext(ANN,e.p,"Read it on page "+e.p,"btn")}
+<h3>The bigger finding</h3><p>${esc(D.f[e.f])}</p>${fold(cs.length==1?"What they concluded":`What they concluded (${cs.length})`,cs.map(c=>`<li>${esc(D.c[c].x)}</li>`))}${fold(`What they advised (${rs.length})`,rs.map(r=>`<li><button class="lk" data-rec="${r}" data-via="${e.id}">${esc(D.r[r].x)}</button></li>`))}`}
 const wide=()=>matchMedia("(min-width:1001px)").matches;
 function drawSearch(){const ts=terms(),any=st.q||st.t||st.g||st.k||st.s;cur=D.e.filter(e=>pass(e,ts));
   $("#count").textContent=any?`${cur.length} of 140 findings`:"140 findings";$("#clear").hidden=!any;
@@ -466,8 +489,6 @@ function place(){$$(".inline").forEach(x=>x.remove());const e=cur.find(x=>x.id==
   if(wide()){$("#trail").innerHTML=e?trail(e):"";$("#trail").scrollTop=0}
   else if(e)$(`.row[data-id="${e.id}"]`).insertAdjacentHTML("afterend",`<div class="inline">${trail(e)}</div>`)}
 function resetSearch(){Object.assign(st,{q:"",t:"",g:"",k:"",s:"",sel:null});$("#q").value=""}
-function drawRec(r){const R=D.r[r];
-  $("#rec").innerHTML=`<button class="lk back" data-v="findings" data-to="advice">All recommendations</button><h1>${esc(R.x)}</h1><p class="lead">Recommendation ${r}, ${R.pr.toLowerCase()} priority. It rests on ${R.c.length} conclusions, shown on the left, and the findings beside them. ${ext(REP,R.p,"Report, page "+R.p)}</p><div style="margin-top:28px">`+R.c.map(c=>`<div class="con"><h2>${esc(D.c[c].x)}</h2><ul>${D.c[c].f.map(f=>`<li><button class="lk" data-f="${f}">${esc(D.f[f])}</button></li>`).join("")}</ul></div>`).join("")+`</div>`}
 function csv(){const c=v=>'"'+String(v).replace(/"/g,'""')+'"';
   const rows=[["Number","Short line","Result","Topics","Who it is about","Source types","Pieces of evidence","Finding","Conclusions","Recommendations","Annex PDF page","Link"],...cur.map(e=>{const cs=consOf(e.f);return [e.id,e.x,KN[e.k],e.t.map(t=>T[t]).join("; "),e.g.join("; "),Object.keys(S).filter(s=>e.s[s]).map(s=>S[s]).join("; "),e.n,e.f,cs.join("; "),recsOf(cs).join("; "),e.p,ANN+"#page="+e.p]})];
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+rows.map(r=>r.map(c).join(",")).join("\r\n")],{type:"text/csv"}));a.download="evaluation-findings.csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -476,10 +497,40 @@ function initSearch(){const o=(k,label,all,list)=>`<label>${label}<select id="f-
   ["t","g","k","s"].forEach(k=>{$("#f-"+k).onchange=e=>{st[k]=e.target.value;drawSearch()}});
   $("#q").oninput=e=>{st.q=e.target.value;drawSearch()};$("#clear").onclick=()=>{resetSearch();drawSearch()};$("#csv").onclick=csv;drawSearch()}
 
+/* Advice page: one recommendation read as four sentences, from the advice back to its proof.
+   Links between steps are the report's own. FIRST only picks which of those links is shown first. */
+const SHORT={1:"One joined-up plan",2:"Steady national funding",3:"A shared plan for left-out groups",4:"New ideas and knowledge",5:"Connected data systems",6:"Reproductive health care",7:"Survivors of violence",8:"Young people",9:"People hit by crisis"};
+const FIRST={1:[1,3,"3.3"],2:[4,19,"19.5"],3:[3,12,"12.7"],4:[3,7,"7.6"],5:[2,11,"11.4"],6:[8,10,"10.2"],7:[9,19,"19.5"],8:[11,11,"11.8"],9:[12,20,"20.2"]};
+const entryOf=id=>D.e.find(e=>e.id==id),entriesOf=f=>D.e.filter(e=>e.f==f).sort((a,b)=>b.n-a.n);
+let ch={},via=null;
+function startChain(r){const E=via&&entryOf(via),c=E&&D.r[r].c.find(x=>D.c[x].f.includes(E.f)),p=c?[c,E.f,E.id]:FIRST[r];
+  via=null;ch={r:String(r),c:p[0],f:p[1],e:p[2],open:null}}
+function chooseStep(k,v){const n={...ch,open:null};
+  if(k=="c"){n.c=+v;if(!D.c[v].f.includes(n.f))n.f=D.c[v].f[0]}
+  if(k=="f")n.f=+v;
+  if(k=="e")n.e=v;else if(entryOf(n.e).f!=n.f)n.e=entriesOf(n.f)[0].id;
+  ch=n}
+function others(k,list,one,many){if(!list.length)return "";const open=ch.open==k;
+  return `<button class="lk more" data-more="${k}" aria-expanded="${open}">${open?"Close the list":`See ${list.length} other ${list.length>1?many:one}`}</button>${open?`<ul class="alts">${list.map(([v,t])=>`<li><button data-choose="${k}" data-val="${v}">${esc(t)}</button></li>`).join("")}</ul>`:""}`}
+function sources(e){const w=Object.keys(S).filter(s=>e.s[s]).flatMap(s=>S[s].toLowerCase().split(" and "));
+  return `${e.n} piece${e.n>1?"s":""} of evidence${w.length?" from "+(w.length>1?w.slice(0,-1).join(", ")+" and "+w[w.length-1]:w[0]):""}.`}
+const step=(q,term,body,cls)=>`<li class="${cls||""}"><div class="ask"><b>${q}</b><small>${term}</small></div><div>${body}</div></li>`;
+function drawChain(){const R=D.r[ch.r],C=D.c[ch.c],e=entryOf(ch.e),say=t=>`<p class="say">${esc(t)}</p>`;
+  $("#rail").innerHTML=Object.keys(D.r).map(r=>`<li><button data-rec="${r}" ${r==ch.r?'aria-current="true"':""}>${SHORT[r]}</button></li>`).join("");
+  $("#railsel").innerHTML=Object.keys(D.r).map(r=>`<option value="${r}" ${r==ch.r?"selected":""}>${r}. ${SHORT[r]}</option>`).join("");
+  $("#chain").innerHTML=step("What should change?",`Recommendation ${ch.r}, ${ext(REP,R.p,"page "+R.p)}`,say(R.x),"top1")
+   +step("Why?",`Conclusion ${ch.c}, ${ext(REP,C.p,"page "+C.p)}`,say(C.x)+others("c",R.c.filter(c=>c!=ch.c).map(c=>[c,D.c[c].x]),"reason","reasons"))
+   +step("How do they know?",`Finding ${ch.f}`,say(D.f[ch.f])+others("f",C.f.filter(f=>f!=ch.f).map(f=>[f,D.f[f]]),"finding","findings"))
+   +step("Where is the proof?",`Sub-finding ${e.id}`,say(e.x)+`<p class="from">${sources(e)}</p>${ext(ANN,e.p,"Read it on page "+e.p,"btn")} ${others("e",entriesOf(ch.f).filter(x=>x.id!=e.id).map(x=>[x.id,x.x]),"piece of proof","pieces of proof")}`)}
+function chainClick(d){const k=d.more||d.choose;
+  if(d.more)ch={...ch,open:ch.open==k?null:k};else chooseStep(k,d.val);
+  drawChain();const b=$(`[data-more="${k}"]`);if(b)b.focus({preventScroll:true})}
+function showChain(r){startChain(r);drawChain()}
+
 const ANNEX=[["1. Evidence matrix","The 20 findings, 140 sub-findings and their evidence",3],["2. Documents consulted","Surveys, national plans, reports and studies",119],["3. Theory of change","How the programme expected change to happen",138],["4. Results and resources","Starting points, targets and budgets",140],["5. People met","Organisations and roles consulted",144],["6. Reach","How many people were reached, 2022 to 2024",153],["7. Data collection tools","Question guides for interviews and group discussions",165],["8. Results for 2024","Each indicator against its target",174],["9. Terms of reference","What UNFPA asked the team to do",193]];
 let last=null;
 function view(v){$$("main>section").forEach(s=>{s.hidden=s.id!="v-"+v});
-  $$(".top nav button").forEach(b=>b.dataset.v==(v=="rec"?"findings":v)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
+  $$(".top nav button").forEach(b=>b.dataset.v==v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"))}
 function go(h){if(location.hash=="#"+h)route();else location.hash=h}
 function showEntry(id){const was=last=="search";if(!cur.some(e=>e.id==id))resetSearch();st.sel=id;drawSearch();
   const r=$(`.row[data-id="${id}"]`),b=r.getBoundingClientRect();
@@ -487,23 +538,23 @@ function showEntry(id){const was=last=="search";if(!cur.some(e=>e.id==id))resetS
 function route(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^rec-([1-9])$/),entry=D.e.some(e=>e.id==h);
   if(h=="search"||entry){view("search");if(entry)showEntry(h);else{drawSearch();scrollTo(0,0)}last="search";return}
   last=h;
-  if(m){drawRec(m[1]);view("rec");return scrollTo(0,0)}
+  if(m||h=="advice"){showChain(m?m[1]:1);view("advice");return scrollTo(0,0)}
   if(h=="map"){view("map");scrollTo(0,0);return showMap()}
   if(h=="about"){view("about");return scrollTo(0,0)}
-  view("findings");if(h=="advice")$(".advice").scrollIntoView();else scrollTo(0,0)}
+  view("findings");scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
-  if(d.v)go(d.to||d.v);
+  if(d.v)go(d.v);
   else if(d.show)reveal(+d.show);
   else if(d.pick){const i=+b.closest(".scene").dataset.s;est[i]=+d.pick;reveal(i)}
   else if(d.copy)copyScene(b);
   else if(d.topic){resetSearch();st.t=d.topic;go("search")}
-  else if(d.rec)go("rec-"+d.rec);
-  else if(d.f){resetSearch();drawSearch();go(D.e.find(x=>x.f==d.f).id)}
+  else if(d.rec){via=d.via||null;go("rec-"+d.rec)}
+  else if(d.more||d.choose)chainClick(d);
   else if(d.id){if(!wide()&&st.sel==d.id){st.sel=null;place();history.replaceState(null,"","#search")}else go(d.id)}
   else mapClick(b)});
 $("#ann").innerHTML="<tr><th>Annex</th><th>What it holds</th><th>Opens at</th></tr>"+ANNEX.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${ext(ANN,a[2],"Page "+a[2])}</td></tr>`).join("");
 $("#frep").href=REP;$("#fann").href=ANN;
-initFindings();initSearch();
+initFindings();initSearch();$("#railsel").onchange=e=>go("rec-"+e.target.value);
 addEventListener("hashchange",route);
 let wd=wide();addEventListener("resize",()=>{if(wide()!=wd){wd=wide();place()}});
 route();
