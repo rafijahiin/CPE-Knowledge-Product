@@ -30,6 +30,9 @@ h1,h2{letter-spacing:-.022em;line-height:1.1;font-weight:700;text-wrap:balance}
 .top nav button:hover{color:var(--ink)}
 .top nav button[aria-current=page]{color:var(--ink);border-color:var(--acc);font-weight:600}
 .by{margin-left:auto;font-size:14px;color:var(--mut);white-space:nowrap}
+.dl{font-size:14.5px;font-weight:600;white-space:nowrap}
+.dl2{display:none}
+@media(max-width:1120px){.dl{display:none}.dl2{display:block;width:max-content;margin-top:8px;font-weight:600}}
 /* buttons and links */
 .btn{display:inline-block;border:0;border-radius:4px;background:var(--acc);color:#fff;font-weight:600;font-size:17px;padding:12px 20px;text-decoration:none}
 .btn:hover{background:var(--deep)}
@@ -293,9 +296,9 @@ html{scroll-padding-top:96px}
 <body>
 <svg class="sr" aria-hidden="true"><symbol id="person" viewBox="0 0 10 23"><circle cx="5" cy="3" r="2.7"/><path d="M1 9.2C1 7.8 2 7 3.2 7h3.6C8 7 9 7.8 9 9.2V16H7.7v7H5.4v-6.4h-.8V23H2.3v-7H1z"/></symbol><symbol id="baby" viewBox="0 0 18 25"><circle cx="9" cy="5" r="4.4"/><path fill-rule="evenodd" d="M9 10.300c4 0 6.600 1.400 6.600 4 0 5-2.800 10.400-6.600 10.400S2.400 19.300 2.400 14.300c0-2.600 2.600-4 6.600-4zM3.800 12.300l8.700 9.500 1.100-1.300-8.500-9.200z"/></symbol><symbol id="coin" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.4"/><text x="10" y="14.6" text-anchor="middle" font-size="13" font-weight="700" style="fill:#fff">$</text></symbol></svg>
 <header class="top"><div class="wrap">
-<button class="brand" data-v="findings">Evaluation Explorer</button>
+<button class="brand" data-home="1" title="Start again">Evaluation Explorer</button>
 <nav aria-label="Main"><button data-v="findings">Findings</button><button data-v="map">Map</button><button data-v="advice">Recommendations</button><button data-v="search">Search</button><button data-v="about">About</button></nav>
-<span class="by">Working demo by Rafi Jahin</span>
+<span class="by">Working demo by Rafi Jahin</span><a class="dl" data-report target='_blank' rel='noopener'>Download the report (PDF)</a>
 </div></header>
 <main>
 <section id="v-findings"></section>
@@ -373,7 +376,7 @@ ${s.target?`<g class="real"><line x1="${L.x(0)}" x2="${L.x(last)}" y1="${L.y(s.t
 bar:s=>`<div class="bars"><div><div class="lab"><span>${s.top}</span><span>${fmt(s.max)}</span></div><div class="tr"><div class="f" style="width:100%"></div></div></div><div><div class="lab"><span>${s.bot}</span><span class="bv"></span></div><div class="tr drag" role="slider" tabindex="0" aria-label="Your estimate" aria-valuemin="0" aria-valuemax="${s.max}" aria-valuenow="0"><div class="real"></div><div class="f" style="width:50%"></div><div class="grip" style="left:50%"></div></div></div></div>`,
 choice:s=>`<div class="opts">${s.o.map((o,j)=>`<button data-pick="${j}">${o}<small></small></button>`).join("")}</div>`
 };
-const sceneHtml=(s,i)=>`<div class="scene${i?"":" hero"}" data-s="${i}"><div class="wrap"><div>${i?"":"<p class='cite'><a href='https://www.unfpa.org/unfpa-bangladesh-10th-country-programme-evaluation-2022-2026' target='_blank' rel='noopener'>UNFPA Bangladesh 10th Country Programme Evaluation (2022-2026)</a></p><h1>Seven questions from the evaluation annexes</h1><p class='quiz'>A short quiz on UNFPA's work in Bangladesh. Enter an estimate, then compare it with the reported result.</p>"}<p class="qn">Question ${i+1} of ${SCENES.length}</p><div class="txt"><h2>${esc(s.q)}</h2><p class="now">${esc(s.hint)}</p>${s.t=="choice"?"":`<button class="btn" data-show="${i}">Show the reported result</button>`}</div></div><div class="viz">${VIZ[s.t](s)}</div></div></div>`;
+const sceneHtml=(s,i)=>`<div class="scene${i?"":" hero"}" data-s="${i}"><div class="wrap"><div>${i?"":"<p class='cite'><a href='https://www.unfpa.org/unfpa-bangladesh-10th-country-programme-evaluation-2022-2026' target='_blank' rel='noopener'>UNFPA Bangladesh 10th Country Programme Evaluation (2022-2026)</a><a class='dl2' data-report target='_blank' rel='noopener'>Download the report (PDF)</a></p><h1>Seven questions from the evaluation annexes</h1><p class='quiz'>A short quiz on UNFPA's work in Bangladesh. Enter an estimate, then compare it with the reported result.</p>"}<p class="qn">Question ${i+1} of ${SCENES.length}</p><div class="txt"><h2>${esc(s.q)}</h2><p class="now">${esc(s.hint)}</p>${s.t=="choice"?"":`<button class="btn" data-show="${i}">Show the reported result</button>`}</div></div><div class="viz">${VIZ[s.t](s)}</div></div></div>`;
 const scene=i=>$(`[data-s="${i}"]`);
 function setEst(i,raw){const s=SCENES[i],el=scene(i);if(el.dataset.done)return;
   const v=Math.max(s.t=="units"?1:0,Math.min(s.n||s.max,raw)),sl=el.querySelector("[role=slider]");
@@ -612,7 +615,8 @@ function route(){const h=decodeURIComponent(location.hash.slice(1)),m=h.match(/^
   if(h=="about"){view("about");return scrollTo(0,0)}
   view("findings");scrollTo(0,0)}
 document.addEventListener("click",e=>{const b=e.target.closest("button,.hit");if(!b)return;const d=b.dataset;
-  if(d.v)go(d.v);
+  if(d.home)location.assign(location.pathname);
+  else if(d.v)go(d.v);
   else if(d.show)reveal(+d.show);
   else if(d.pick){const i=+b.closest(".scene").dataset.s;est[i]=+d.pick;reveal(i)}
   else if(d.copy)copyScene(b);
@@ -623,11 +627,22 @@ document.addEventListener("click",e=>{const b=e.target.closest("button,.hit");if
   else mapClick(b)});
 $("#ann").innerHTML="<tr><th>Annex</th><th>What it holds</th><th>Opens at</th></tr>"+ANNEX.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${ext(ANN,a[2],"Page "+a[2])}</td></tr>`).join("");
 $("#frep").href=$("#cr").href=REP;$("#fann").href=$("#ca").href=ANN;
-initFindings();initSearch();$("#railsel").onchange=e=>go("rec-"+e.target.value);
+initFindings();initSearch();$$("[data-report]").forEach(a=>{a.href=REP});$("#railsel").onchange=e=>go("rec-"+e.target.value);
 addEventListener("hashchange",route);
 document.addEventListener("keydown",e=>{const g=e.target.closest(".hit");if(g&&(e.key=="Enter"||e.key==" ")){e.preventDefault();chainClick(g.dataset)}});
 let wd=wide(),rm=roomy();addEventListener("resize",()=>{if(roomy()!=rm){rm=roomy();if(ch.r)drawChain()}if(wide()!=wd){wd=wide();place()}});
 route();
+
+/* Basic visit count. Loads a 1-pixel image from the author's own host; its log holds time, country and network address.
+   The image name says which kind of site sent the visitor. No cookies. Skipped for local copies and automated tests. */
+const LIVE_HOST="rafijahiin.github.io",LIVE_PAGE="https://"+LIVE_HOST+"/CPE-Knowledge-Product",COUNTER="https://rj-assets.pages.dev/";
+const LINKEDIN_HOSTS=["linkedin.com","lnkd.in","com.linkedin.android"];
+function sentBy(ref){if(!ref)return "direct";
+  let host;try{host=new URL(ref.replace("android-app:","https:")).hostname}catch(e){return "other"}
+  if(LINKEDIN_HOSTS.some(h=>host==h||host.endsWith("."+h)))return "linkedin";
+  return host=="sites.google.com"?"portfolio":"other"}
+if(location.hostname==LIVE_HOST&&!navigator.webdriver&&!document.referrer.startsWith(LIVE_PAGE))
+  new Image().src=COUNTER+"cpe-"+sentBy(document.referrer)+".gif";
 
 </script>
 </body>
